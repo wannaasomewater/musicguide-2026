@@ -1,2 +1,10 @@
-{"id": 1, "question": "О чем песня Bohemian Rhapsody?", "gold_doc_ids": ["1"], "reference_answer": "..."}
-{"id": 2, "question": "Какие песни поют про космос?", "gold_doc_ids": ["2", "3"], "reference_answer": "..."}
+{"id": 1, "question": "Какая песня начинается словами Is this the real life?", "gold_doc_ids": ["1"], "reference_answer": "Bohemian Rhapsody группы Queen."}
+{"id": 2, "question": "В какой песне встречаются слова caught in a landslide?", "gold_doc_ids": ["1"], "reference_answer": "Bohemian Rhapsody."}
+{"id": 3, "question": "О чём песня Bohemian Rhapsody?", "gold_doc_ids": ["1"], "reference_answer": "В песне герой размышляет о реальности и фантазии."}
+{"id": 4, "question": "В какой песне есть обращение Ground Control to Major Tom?", "gold_doc_ids": ["2"], "reference_answer": "Space Oddity Дэвида Боуи."}
+{"id": 5, "question": "Какая песня содержит слова commencing countdown и engines on?", "gold_doc_ids": ["2"], "reference_answer": "Space Oddity."}
+{"id": 6, "question": "Кого упоминают в песне Space Oddity?", "gold_doc_ids": ["2"], "reference_answer": "Майора Тома (Major Tom)."}
+{"id": 7, "question": "В какой песне герой называет себя rocket man?", "gold_doc_ids": ["3"], "reference_answer": "Rocket Man Элтона Джона."}
+{"id": 8, "question": "В какой песне встречается слово touchdown?", "gold_doc_ids": ["3"], "reference_answer": "Rocket Man."}
+{"id": 9, "question": "Какая песня содержит слова long, long time и touchdown?", "gold_doc_ids": ["3"], "reference_answer": "Rocket Man."}
+{"id": 10, "question": "В каких песнях упоминаются Major Tom или rocket man?", "gold_doc_ids": ["2", "3"], "reference_answer": "Space Oddity и Rocket Man."}
