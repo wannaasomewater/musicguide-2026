@@ -3,13 +3,19 @@ import csv
 import json
 from pathlib import Path
 
-# Если папка goldenset лежит на уровень выше musicguide-2026 (как на скрине):
-GOLDENSET_DIR = Path("../goldenset")
-CSV_PATH = GOLDENSET_DIR / "tmdb_5000_movies.csv"  # Убедись, что файл CSV лежит тут!
-QUERIES_PATH = GOLDENSET_DIR / "queries.jsonl"
+# --- ЖЕСТКИЕ ПУТИ К ИСХОДНИКАМ ---
+# Читаем датасет прямо из Downloads
+CSV_PATH = Path("/Users/andreypavlinich/Downloads/tmdb_enriched/tmdb_5000_movies.csv")
 
-CORPUS_OUT = Path("data/corpus_films.jsonl")
-QUESTIONS_OUT = Path("benchmark/questions_films.jsonl")
+# Читаем вопросы из папки goldenset (если она лежит не там, поправь эту строку)
+QUERIES_PATH = Path("/Users/andreypavlinich/musicguide-2026/musicguide-2026/goldenset/queries.jsonl")
+
+# --- КУДА СОХРАНЯТЬ РЕЗУЛЬТАТЫ ---
+# Сохраняем результаты в папку data текущего проекта
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+CORPUS_OUT = PROJECT_ROOT / "data" / "corpus_films.jsonl"
+QUESTIONS_OUT = PROJECT_ROOT / "benchmark" / "questions_films.jsonl"
+
 RELEVANCE_THRESHOLD = 2
 
 def parse_names(json_str):
@@ -21,8 +27,12 @@ def parse_names(json_str):
 
 def main():
     if not CSV_PATH.exists():
-        print(f"❌ ОШИБКА: CSV не найден по пути: {CSV_PATH.resolve()}")
-        print("Скачай датасет с Kaggle или положи tmdb_5000_movies.csv в папку goldenset!")
+        print(f"❌ ОШИБКА: CSV не найден по пути: {CSV_PATH}")
+        return
+
+    if not QUERIES_PATH.exists():
+        print(f"❌ ОШИБКА: queries.jsonl не найден по пути: {QUERIES_PATH}")
+        print("Проверь, где именно лежит папка goldenset, и поправь путь в коде.")
         return
 
     CORPUS_OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -42,7 +52,7 @@ def main():
                 "id": mid, "title": row.get("title", ""),
                 "artist": parse_names(row.get("production_companies", "")), "text": text
             }, ensure_ascii=False) + "\n")
-    print(f"Корпус готов: {CORPUS_OUT} ({len(corpus_ids)} документов)")
+    print(f"✅ Корпус готов: {CORPUS_OUT.name} ({len(corpus_ids)} документов)")
 
     print("⏳ Конвертируем вопросы (questions_films.jsonl)...")
     n_q = 0
@@ -58,7 +68,7 @@ def main():
                 "gold_doc_ids": gold_ids, "reference_answer": ""
             }, ensure_ascii=False) + "\n")
             n_q += 1
-    print(f"Вопросы готовы: {QUESTIONS_OUT} ({n_q} шт.)")
+    print(f"✅ Вопросы готовы: {QUESTIONS_OUT.name} ({n_q} шт.)")
 
 if __name__ == "__main__":
     main()
